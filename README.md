@@ -17,11 +17,18 @@ The value is the shell around the model, the part that survives contact with pro
 | Latency profiling | Per-batch p50/p95/p99 latency and throughput on a known GPU (9.6 ms, 104 images/sec at batch 1 on an A100) |
 | Schema-versioned output | Detection records emitted in a versioned schema, sample detections exported as JSON lines |
 
+## Calibration, worked example
+
+Post-hoc temperature scaling (T=0.78) pulls predicted confidence toward observed accuracy, cutting expected calibration error from 2.6% to 1.8%:
+
+![Reliability diagram, raw vs temperature-scaled](results/reliability-diagram.png)
+
 ## Layout
 
 ```
 notebooks/pick1-pidray-contraband.ipynb   # the pipeline, runnable on Colab
-results/pick1-results.json                 # machine-readable run artifact, every number is traceable
+results/pick1-results.json                 # machine-readable run artifact
+results/reliability-diagram.png            # calibration plot (raw vs temperature-scaled)
 ```
 
 ## Caveats
