@@ -5,7 +5,7 @@
   "run_id": "20260525T121132Z",
   "demonstration_mode": true,
   "data_source_label": "Voxel51/PIDray (test-only mirror; demonstration run, not paper reproduction)",
-  "caveat": "Numbers in this artifact were produced on the Voxel51/PIDray HuggingFace mirror (test-only ~9.5K images, used as a smoke-test stand-in for the canonical PIDray distribution). They demonstrate the engineering pipeline (data card, provenance, eval harness, drift sweep, calibration, schema-versioned outputs). They are NOT comparable to the published PIDray paper numbers. Production training will be re-run on the full canonical dataset on award.",
+  "caveat": "LEAKAGE-INFLATED DEMONSTRATION NUMBERS, NOT A PERFORMANCE CLAIM. Produced on the Voxel51/PIDray HuggingFace mirror (test-only ~9.5K images). Train, validation, and test splits were carved from a single test-only pool, so the model is evaluated on its own training distribution and the detection scores are inflated by construction and not comparable to published PIDray baselines. The artifact exists to demonstrate the engineering pipeline (data card, provenance, eval harness, drift sweep, calibration, schema-versioned outputs), not detection performance. Production training would re-run on appropriately licensed, partner-supplied, or government-furnished data.",
   "dataset": {
     "name": "PIDray",
     "mirror": "Voxel51/PIDray",
@@ -69,8 +69,7 @@
       "close_mosaic": 10
     }
   },
-  "headline_metrics": {
-    "reference_target_mAP_50": 0.729,
+  "demonstration_metrics": {
     "mean_test_mAP_50": 0.9688491196719681,
     "per_tier": {
       "easy": {
@@ -530,20 +529,20 @@
     "run_id": "20260525T121132Z"
   },
   "artifacts": {
-    "best_checkpoint": "/content/drive/MyDrive/cbp-pick1/runs/pidray-yolov8s-20260525T121132Z/weights/best.pt",
-    "operating_points_plot": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/operating-points.png",
-    "reliability_diagram": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/reliability-diagram.png",
-    "drift_curves_plot": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/drift-curves.png",
-    "sample_detections_jsonl": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/sample-detections.jsonl",
+    "best_checkpoint": "runs/pidray-yolov8s-20260525T121132Z/weights/best.pt",
+    "operating_points_plot": "results/pick1-eval/operating-points.png",
+    "reliability_diagram": "results/pick1-eval/reliability-diagram.png",
+    "drift_curves_plot": "results/pick1-eval/drift-curves.png",
+    "sample_detections_jsonl": "results/pick1-eval/sample-detections.jsonl",
     "per_class_csvs": [
-      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/per-class-easy.csv",
-      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/per-class-hard.csv",
-      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/per-class-hidden.csv"
+      "results/pick1-eval/per-class-easy.csv",
+      "results/pick1-eval/per-class-hard.csv",
+      "results/pick1-eval/per-class-hidden.csv"
     ],
     "confusion_matrices": [
-      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/confusion-matrix-easy.png",
-      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/confusion-matrix-hard.png",
-      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/confusion-matrix-hidden.png"
+      "results/pick1-eval/confusion-matrix-easy.png",
+      "results/pick1-eval/confusion-matrix-hard.png",
+      "results/pick1-eval/confusion-matrix-hidden.png"
     ]
   }
 }
