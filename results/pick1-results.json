@@ -1,0 +1,549 @@
+{
+  "schema_version": "1.0.0",
+  "notebook": "pick1-pidray-contraband",
+  "notebook_version": "1.0.0",
+  "run_id": "20260525T121132Z",
+  "demonstration_mode": true,
+  "data_source_label": "Voxel51/PIDray (test-only mirror; demonstration run, not paper reproduction)",
+  "caveat": "Numbers in this artifact were produced on the Voxel51/PIDray HuggingFace mirror (test-only ~9.5K images, used as a smoke-test stand-in for the canonical PIDray distribution). They demonstrate the engineering pipeline (data card, provenance, eval harness, drift sweep, calibration, schema-versioned outputs). They are NOT comparable to the published PIDray paper numbers. Production training will be re-run on the full canonical dataset on award.",
+  "dataset": {
+    "name": "PIDray",
+    "mirror": "Voxel51/PIDray",
+    "license": "Academic research use only (per PIDray paper)",
+    "num_classes": 12,
+    "class_names": [
+      "gun",
+      "knife",
+      "wrench",
+      "pliers",
+      "scissors",
+      "hammer",
+      "handcuffs",
+      "baton",
+      "sprayer",
+      "powerbank",
+      "lighter",
+      "bullet"
+    ],
+    "split_policy": {
+      "train_val_carve": "stratified on class presence",
+      "val_fraction": 0.15,
+      "val_min_instances_per_class": 20,
+      "split_seed": 1337,
+      "test_tiers": [
+        "easy",
+        "hard",
+        "hidden"
+      ]
+    },
+    "dataset_version_hash": "sha256:f22085444999a8382e89bccfa2f3e613e6b875a97b0adeaa59bf30957a14a9e6"
+  },
+  "architecture": {
+    "family": "YOLOv8",
+    "variant": "yolov8s",
+    "weights_init": "yolov8s.pt",
+    "imgsz": 640
+  },
+  "training_config": {
+    "epochs": 50,
+    "batch": 32,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "amp": true,
+    "workers": 2,
+    "patience": 25,
+    "seed": 1337,
+    "augmentation": {
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 1.0,
+      "close_mosaic": 10
+    }
+  },
+  "headline_metrics": {
+    "reference_target_mAP_50": 0.729,
+    "mean_test_mAP_50": 0.9688491196719681,
+    "per_tier": {
+      "easy": {
+        "mAP_50": 0.9607499326022643,
+        "mAP_50_95": 0.8830055926821181,
+        "n_images": 948
+      },
+      "hard": {
+        "mAP_50": 0.9752709430607697,
+        "mAP_50_95": 0.9056878306204399,
+        "n_images": 474
+      },
+      "hidden": {
+        "mAP_50": 0.9705264833528705,
+        "mAP_50_95": 0.8934287905402375,
+        "n_images": 475
+      }
+    },
+    "val": {
+      "mAP_50": 0.9746641333731959,
+      "mAP_50_95": 0.8957091932913254
+    }
+  },
+  "per_class_metrics": {
+    "easy": {
+      "gun": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9420592132505174,
+        "precision": 0.9857048704791215,
+        "recall": 1.0,
+        "f1": 0.9928009797758002
+      },
+      "knife": {
+        "AP_50": 0.8504116222019837,
+        "AP_50_95": 0.6742136481496879,
+        "precision": 0.931068359581193,
+        "recall": 0.8040364237113118,
+        "f1": 0.8629022077242319
+      },
+      "wrench": {
+        "AP_50": 0.9938888888888889,
+        "AP_50_95": 0.9561699431195384,
+        "precision": 0.9945458997719229,
+        "recall": 0.9861111111111112,
+        "f1": 0.9903105453249137
+      },
+      "pliers": {
+        "AP_50": 0.9914881355932202,
+        "AP_50_95": 0.9625942928364151,
+        "precision": 0.997618885311962,
+        "recall": 0.9886363636363636,
+        "f1": 0.9931073134648699
+      },
+      "scissors": {
+        "AP_50": 0.989503036437247,
+        "AP_50_95": 0.9157046306299479,
+        "precision": 0.9978684952614096,
+        "recall": 0.9777777777777777,
+        "f1": 0.9877209833820378
+      },
+      "hammer": {
+        "AP_50": 0.9940861079219289,
+        "AP_50_95": 0.9720429109991473,
+        "precision": 0.9849975535594682,
+        "recall": 0.9947969679425822,
+        "f1": 0.9898730086068787
+      },
+      "handcuffs": {
+        "AP_50": 0.9848745825602968,
+        "AP_50_95": 0.9568831396200628,
+        "precision": 0.9710480496422597,
+        "recall": 0.9795918367346939,
+        "f1": 0.97530123232843
+      },
+      "baton": {
+        "AP_50": 0.9652601650412603,
+        "AP_50_95": 0.8672919305746356,
+        "precision": 0.9857067140481778,
+        "recall": 0.90625,
+        "f1": 0.9443098808474553
+      },
+      "sprayer": {
+        "AP_50": 0.9945833333333333,
+        "AP_50_95": 0.9459319149747648,
+        "precision": 0.9700339207821144,
+        "recall": 1.0,
+        "f1": 0.9847890541869584
+      },
+      "powerbank": {
+        "AP_50": 0.9611818477747537,
+        "AP_50_95": 0.8749899802831891,
+        "precision": 0.9297707124282996,
+        "recall": 0.9084507042253521,
+        "f1": 0.9189870717650129
+      },
+      "lighter": {
+        "AP_50": 0.8432987222936134,
+        "AP_50_95": 0.6989292636243262,
+        "precision": 0.9556393081140485,
+        "recall": 0.7805378021614457,
+        "f1": 0.8592586560430278
+      },
+      "bullet": {
+        "AP_50": 0.965422749180644,
+        "AP_50_95": 0.8292562441231845,
+        "precision": 0.9927164541911137,
+        "recall": 0.9090909090909091,
+        "f1": 0.9490651064177206
+      }
+    },
+    "hard": {
+      "gun": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9752103448275863,
+        "precision": 0.9740620921140593,
+        "recall": 1.0,
+        "f1": 0.9868606423321009
+      },
+      "knife": {
+        "AP_50": 0.9283634857137878,
+        "AP_50_95": 0.7985738205424713,
+        "precision": 0.9425262471299498,
+        "recall": 0.9047619047619048,
+        "f1": 0.9232580653620136
+      },
+      "wrench": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9587602628618921,
+        "precision": 0.9880453534780399,
+        "recall": 1.0,
+        "f1": 0.9939867335008028
+      },
+      "pliers": {
+        "AP_50": 0.9941836734693877,
+        "AP_50_95": 0.9621702956211031,
+        "precision": 0.9794327849637043,
+        "recall": 1.0,
+        "f1": 0.9896095410798895
+      },
+      "scissors": {
+        "AP_50": 0.983171052631579,
+        "AP_50_95": 0.9140268875047,
+        "precision": 0.990487291163515,
+        "recall": 0.9782608695652174,
+        "f1": 0.984336115786151
+      },
+      "hammer": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9790483852980445,
+        "precision": 0.993009712553794,
+        "recall": 1.0,
+        "f1": 0.9964925974002177
+      },
+      "handcuffs": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9602158236836373,
+        "precision": 0.9649217355103658,
+        "recall": 1.0,
+        "f1": 0.982147754866427
+      },
+      "baton": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9447410737628384,
+        "precision": 0.9757986581917018,
+        "recall": 1.0,
+        "f1": 0.987751109300056
+      },
+      "sprayer": {
+        "AP_50": 0.9816315789473683,
+        "AP_50_95": 0.9216814414887926,
+        "precision": 0.9900232820841519,
+        "recall": 0.9722222222222222,
+        "f1": 0.9810420085017237
+      },
+      "powerbank": {
+        "AP_50": 0.9572961513955169,
+        "AP_50_95": 0.8709656105598281,
+        "precision": 0.8839820899132349,
+        "recall": 0.8792323796471121,
+        "f1": 0.8816008374445785
+      },
+      "lighter": {
+        "AP_50": 0.8886053745715983,
+        "AP_50_95": 0.7084325139818077,
+        "precision": 0.9815582693020016,
+        "recall": 0.8188932281068423,
+        "f1": 0.892877615287085
+      },
+      "bullet": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.8744275073125782,
+        "precision": 0.9695505985348261,
+        "recall": 1.0,
+        "f1": 0.9845399242401742
+      }
+    },
+    "hidden": {
+      "gun": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9629945648570649,
+        "precision": 0.9714680079483471,
+        "recall": 1.0,
+        "f1": 0.9855275399156332
+      },
+      "knife": {
+        "AP_50": 0.9374048309042224,
+        "AP_50_95": 0.7994819111817468,
+        "precision": 1.0,
+        "recall": 0.8756506748385255,
+        "f1": 0.9337033666073703
+      },
+      "wrench": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.975369696969697,
+        "precision": 0.9868401531605481,
+        "recall": 1.0,
+        "f1": 0.9933764944202926
+      },
+      "pliers": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9586344372294373,
+        "precision": 0.9927949319046603,
+        "recall": 1.0,
+        "f1": 0.9963844407766284
+      },
+      "scissors": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9255696634050296,
+        "precision": 1.0,
+        "recall": 0.9884088042230766,
+        "f1": 0.9941706173532828
+      },
+      "hammer": {
+        "AP_50": 0.9948387096774193,
+        "AP_50_95": 0.9678186606114428,
+        "precision": 0.9926629857628942,
+        "recall": 0.9836065573770492,
+        "f1": 0.9881140206310703
+      },
+      "handcuffs": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9367750484520961,
+        "precision": 0.9835314333664864,
+        "recall": 1.0,
+        "f1": 0.9916973503129443
+      },
+      "baton": {
+        "AP_50": 0.995,
+        "AP_50_95": 0.9229406410256409,
+        "precision": 1.0,
+        "recall": 0.9823822517260449,
+        "f1": 0.9911128399885508
+      },
+      "sprayer": {
+        "AP_50": 0.9939285714285714,
+        "AP_50_95": 0.9288848966836356,
+        "precision": 1.0,
+        "recall": 0.9502807931494905,
+        "f1": 0.9745066417994134
+      },
+      "powerbank": {
+        "AP_50": 0.9797313830622536,
+        "AP_50_95": 0.8912014721394911,
+        "precision": 0.9540748347522906,
+        "recall": 0.9090909090909091,
+        "f1": 0.9310398301722391
+      },
+      "lighter": {
+        "AP_50": 0.824112380136651,
+        "AP_50_95": 0.6834847906118324,
+        "precision": 0.9787960370988261,
+        "recall": 0.7121212121212122,
+        "f1": 0.8244299603417667
+      },
+      "bullet": {
+        "AP_50": 0.9463019250253293,
+        "AP_50_95": 0.7679897033157357,
+        "precision": 1.0,
+        "recall": 0.8988787867138722,
+        "f1": 0.9467468834795553
+      }
+    }
+  },
+  "calibration": {
+    "temperature": 0.7771977782249451,
+    "brier_raw": 0.01674255533360609,
+    "brier_calibrated": 0.01557370812275776,
+    "ece_raw": 0.02607545064838907,
+    "ece_calibrated": 0.017886719691752134,
+    "n_bins": 15,
+    "n_samples": 3310,
+    "skipped_reason": null
+  },
+  "drift": {
+    "corruptions": [
+      "gaussian_noise",
+      "gaussian_blur",
+      "contrast",
+      "brightness",
+      "occlusion",
+      "class_imbalance"
+    ],
+    "severities": [
+      1,
+      2,
+      3
+    ],
+    "sample_size_per_cell": 400,
+    "results": [
+      {
+        "corruption": "gaussian_noise",
+        "severity": 1,
+        "mAP_50": 0.969561181613896
+      },
+      {
+        "corruption": "gaussian_noise",
+        "severity": 2,
+        "mAP_50": 0.9688493657238532
+      },
+      {
+        "corruption": "gaussian_noise",
+        "severity": 3,
+        "mAP_50": 0.9701342327804455
+      },
+      {
+        "corruption": "gaussian_blur",
+        "severity": 1,
+        "mAP_50": 0.9674224917776467
+      },
+      {
+        "corruption": "gaussian_blur",
+        "severity": 2,
+        "mAP_50": 0.9625811394072632
+      },
+      {
+        "corruption": "gaussian_blur",
+        "severity": 3,
+        "mAP_50": 0.9222396065045517
+      },
+      {
+        "corruption": "contrast",
+        "severity": 1,
+        "mAP_50": 0.970135510480795
+      },
+      {
+        "corruption": "contrast",
+        "severity": 2,
+        "mAP_50": 0.9711284857814474
+      },
+      {
+        "corruption": "contrast",
+        "severity": 3,
+        "mAP_50": 0.96863690179238
+      },
+      {
+        "corruption": "brightness",
+        "severity": 1,
+        "mAP_50": 0.9681719698056814
+      },
+      {
+        "corruption": "brightness",
+        "severity": 2,
+        "mAP_50": 0.9435527200900907
+      },
+      {
+        "corruption": "brightness",
+        "severity": 3,
+        "mAP_50": 0.8843429253667482
+      },
+      {
+        "corruption": "occlusion",
+        "severity": 1,
+        "mAP_50": 0.9368422702749409
+      },
+      {
+        "corruption": "occlusion",
+        "severity": 2,
+        "mAP_50": 0.822950592004183
+      },
+      {
+        "corruption": "occlusion",
+        "severity": 3,
+        "mAP_50": 0.5255492725995398
+      },
+      {
+        "corruption": "class_imbalance",
+        "severity": 1,
+        "mAP_50": 0.995
+      },
+      {
+        "corruption": "class_imbalance",
+        "severity": 2,
+        "mAP_50": 0.965881045751634
+      },
+      {
+        "corruption": "class_imbalance",
+        "severity": 3,
+        "mAP_50": 0.941060606060606
+      }
+    ]
+  },
+  "inference_latency": {
+    "device": "NVIDIA A100 40GB",
+    "imgsz": 640,
+    "warmup_iters": 20,
+    "measured_iters": 200,
+    "by_batch": {
+      "batch_1": {
+        "batch": 1,
+        "p50_ms": 9.60395399852132,
+        "p95_ms": 9.971615899667086,
+        "p99_ms": 10.17846647875558,
+        "mean_ms": 9.65613647518694,
+        "throughput_imgs_per_s": 103.5610880779976,
+        "n_iters": 200
+      },
+      "batch_8": {
+        "batch": 8,
+        "p50_ms": 30.552886999430484,
+        "p95_ms": 32.76808154914761,
+        "p99_ms": 34.191632302536156,
+        "mean_ms": 30.790715160110267,
+        "throughput_imgs_per_s": 259.818583569767,
+        "n_iters": 200
+      },
+      "batch_32": {
+        "batch": 32,
+        "p50_ms": 139.29298449875205,
+        "p95_ms": 142.3989579983754,
+        "p99_ms": 144.83861852670088,
+        "mean_ms": 139.57434340487453,
+        "throughput_imgs_per_s": 229.26849748578093,
+        "n_iters": 200
+      }
+    }
+  },
+  "compute": {
+    "training_a100_hours": 1.228359625,
+    "notebook_version": "1.0.0"
+  },
+  "provenance": {
+    "framework_versions": {
+      "torch": "2.4.1+cu121",
+      "torchvision": "0.19.1+cu121",
+      "ultralytics": "8.3.40",
+      "albumentations": "1.4.18",
+      "numpy": "2.0.2",
+      "pandas": "2.2.3",
+      "sklearn": "1.5.2",
+      "netcal": "1.3.5",
+      "python": "3.12.13",
+      "platform": "Linux-6.6.122+-x86_64-with-glibc2.35"
+    },
+    "code_version": "uncommitted-local",
+    "dataset_version_hash": "sha256:f22085444999a8382e89bccfa2f3e613e6b875a97b0adeaa59bf30957a14a9e6",
+    "notebook_version": "1.0.0",
+    "run_id": "20260525T121132Z"
+  },
+  "artifacts": {
+    "best_checkpoint": "/content/drive/MyDrive/cbp-pick1/runs/pidray-yolov8s-20260525T121132Z/weights/best.pt",
+    "operating_points_plot": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/operating-points.png",
+    "reliability_diagram": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/reliability-diagram.png",
+    "drift_curves_plot": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/drift-curves.png",
+    "sample_detections_jsonl": "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/sample-detections.jsonl",
+    "per_class_csvs": [
+      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/per-class-easy.csv",
+      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/per-class-hard.csv",
+      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/per-class-hidden.csv"
+    ],
+    "confusion_matrices": [
+      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/confusion-matrix-easy.png",
+      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/confusion-matrix-hard.png",
+      "/content/drive/MyDrive/cbp-pick1/results/pick1-eval/confusion-matrix-hidden.png"
+    ]
+  }
+}

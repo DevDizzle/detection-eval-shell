@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Model weights and data (not redistributed)
+*.pt
+*.pth
+data/
+runs/
+
+# OS
+.DS_Store
